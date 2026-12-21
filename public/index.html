@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#1D4ED8" />
+  <title>Mobile Library - ระบบยืมคืนหนังสือ</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="device-shell">
+    <header class="app-header">
+      <div class="header-left">
+        <span class="app-logo" aria-hidden="true">📚</span>
+        <div>
+          <h1 class="app-title">Mobile Library</h1>
+          <p class="app-subtitle" id="header-role-label">ระบบยืม-คืนหนังสือบนมือถือ</p>
+        </div>
+      </div>
+      <div class="header-right" id="header-auth-badge"></div>
+    </header>
+
+    <div id="toast-banner" class="toast hidden" role="status" aria-live="polite"></div>
+
+    <main class="app-content" id="app-content">
+      <!-- 2.2.3 หน้าจอหลัก (Home Page) -->
+      <section class="screen active" id="view-home" data-screen="home">
+        <div class="hero-card">
+          <div class="hero-greeting" id="home-greeting">ยินดีต้อนรับสู่ห้องสมุดดิจิทัล</div>
+          <p class="hero-desc">ค้นหา ยืม และคืนหนังสือได้สะดวกทุกที่ผ่านอุปกรณ์เคลื่อนที่</p>
+          <div class="stats-grid">
+            <div class="stat-box">
+              <span class="stat-value" id="stat-total-books">0</span>
+              <span class="stat-label">หนังสือทั้งหมด</span>
+            </div>
+            <div class="stat-box stat-available">
+              <span class="stat-value" id="stat-available-books">0</span>
+              <span class="stat-label">ว่าง (ยืมได้)</span>
+            </div>
+            <div class="stat-box stat-borrowed">
+              <span class="stat-value" id="stat-borrowed-books">0</span>
+              <span class="stat-label">ถูกยืมแล้ว</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-value" id="stat-total-members">0</span>
+              <span class="stat-label">สมาชิก</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-header">
+          <h2>เมนูด่วน</h2>
+        </div>
+        <div class="quick-actions" id="home-quick-actions"></div>
+
+        <div class="section-header">
+          <h2>หนังสือแนะนำล่าสุด</h2>
+          <button class="link-btn" data-nav="books">ดูทั้งหมด</button>
+        </div>
+        <div id="home-featured-books" class="book-list"></div>
+      </section>
+
+      <!-- 2.2.4 สมัครสมาชิก -->
+      <section class="screen" id="view-register" data-screen="register">
+        <div class="page-head">
+          <h2>สมัครสมาชิกใหม่</h2>
+          <p>กรอกข้อมูลให้ครบถ้วนเพื่อใช้งานระบบยืม-คืนหนังสือ</p>
+        </div>
+        <form id="register-form" class="card form-card" novalidate>
+          <div class="form-group">
+            <label for="reg-username">ชื่อผู้ใช้ (Username) *</label>
+            <input id="reg-username" name="username" type="text" placeholder="เช่น somying99" autocomplete="username" required />
+          </div>
+          <div class="form-group">
+            <label for="reg-password">รหัสผ่าน (อย่างน้อย 6 ตัวอักษร) *</label>
+            <input id="reg-password" name="password" type="password" placeholder="••••••" autocomplete="new-password" required />
+          </div>
+          <div class="form-group">
+            <label for="reg-fullname">ชื่อ-นามสกุล *</label>
+            <input id="reg-fullname" name="full_name" type="text" placeholder="เช่น สมหญิง ใจงาม" required />
+          </div>
+          <div class="form-group">
+            <label for="reg-email">อีเมล *</label>
+            <input id="reg-email" name="email" type="email" placeholder="somying@mail.com" autocomplete="email" required />
+          </div>
+          <div class="form-group">
+            <label for="reg-phone">เบอร์โทรศัพท์ *</label>
+            <input id="reg-phone" name="phone" type="tel" placeholder="089-123-4567" autocomplete="tel" required />
+          </div>
+          <div class="form-error hidden" id="register-error"></div>
+          <button type="submit" class="btn btn-primary btn-block">สมัครสมาชิก</button>
+          <p class="form-footer">
+            มีบัญชีสมาชิกอยู่แล้ว? <button type="button" class="link-btn" data-nav="member-login">เข้าสู่ระบบ</button>
+          </p>
+        </form>
+      </section>
+
+      <!-- 2.2.5 เข้าสู่ระบบสมาชิก -->
+      <section class="screen" id="view-member-login" data-screen="member-login">
+        <div class="page-head">
+          <h2>เข้าสู่ระบบสมาชิก</h2>
+          <p>สำหรับผู้ใช้งานทั่วไปในการยืม-คืน และดูประวัติ</p>
+        </div>
+        <form id="member-login-form" class="card form-card" novalidate>
+          <div class="form-group">
+            <label for="member-username">ชื่อผู้ใช้ *</label>
+            <input id="member-username" name="username" type="text" placeholder="somchai" autocomplete="username" required />
+          </div>
+          <div class="form-group">
+            <label for="member-password">รหัสผ่าน *</label>
+            <input id="member-password" name="password" type="password" placeholder="••••••" autocomplete="current-password" required />
+          </div>
+          <div class="form-error hidden" id="member-login-error"></div>
+          <button type="submit" class="btn btn-primary btn-block">เข้าสู่ระบบสมาชิก</button>
+          <div class="demo-box">
+            <strong>บัญชีทดสอบสมาชิก:</strong> <code>somchai</code> / <code>123456</code> หรือ <code>suda</code> / <code>123456</code>
+          </div>
+          <p class="form-footer">
+            ยังไม่มีบัญชี? <button type="button" class="link-btn" data-nav="register">สมัครสมาชิก</button>
+            &nbsp;|&nbsp;
+            <button type="button" class="link-btn" data-nav="admin-login">สำหรับผู้ดูแลระบบ</button>
+          </p>
+        </form>
+      </section>
+
+      <!-- 2.2.6 & 2.2.7 รายการหนังสือทั้งหมดและสถานะ -->
+      <section class="screen" id="view-books" data-screen="books">
+        <div class="page-head">
+          <h2>รายการหนังสือทั้งหมด</h2>
+          <p>ตรวจสอบสถานะหนังสือว่างพร้อมยืมหรือถูกยืมแล้ว</p>
+        </div>
+        <div class="filter-bar card">
+          <input id="books-search" type="search" placeholder="ค้นหาชื่อหนังสือ ผู้แต่ง หรือ ISBN..." />
+          <div class="filter-row">
+            <select id="books-category-filter" aria-label="กรองตามหมวดหมู่">
+              <option value="all">ทุกหมวดหมู่</option>
+            </select>
+            <select id="books-status-filter" aria-label="กรองตามสถานะ">
+              <option value="all">ทุกสถานะ</option>
+              <option value="available">ว่าง (ยืมได้)</option>
+              <option value="borrowed">ถูกยืมแล้ว</option>
+            </select>
+          </div>
+        </div>
+        <div id="books-list" class="book-list"></div>
+      </section>
+
+      <!-- 2.2.8 หน้าจอการยืมหนังสือ -->
+      <section class="screen" id="view-borrow" data-screen="borrow">
+        <div class="page-head">
+          <h2>ยืมหนังสือ</h2>
+          <p>เลือกหนังสือที่ต้องการยืมและกำหนดระยะเวลายืม</p>
+        </div>
+        <div id="borrow-auth-guard"></div>
+        <form id="borrow-form" class="card form-card hidden" novalidate>
+          <div class="form-group">
+            <label for="borrow-book-select">เลือกหนังสือ *</label>
+            <select id="borrow-book-select" name="book_id" required></select>
+          </div>
+          <div id="borrow-selected-preview" class="selected-book-preview"></div>
+          <div class="form-group">
+            <label for="borrow-days">จำนวนวันที่ต้องการยืม (1 - 30 วัน) *</label>
+            <select id="borrow-days" name="days">
+              <option value="3">3 วัน</option>
+              <option value="7" selected>7 วัน (มาตรฐาน)</option>
+              <option value="14">14 วัน</option>
+              <option value="30">30 วัน</option>
+            </select>
+          </div>
+          <div class="date-summary" id="borrow-date-summary"></div>
+          <div class="form-error hidden" id="borrow-error"></div>
+          <button type="submit" class="btn btn-primary btn-block" id="borrow-submit-btn">ยืนยันการยืมหนังสือ</button>
+        </form>
+      </section>
+
+      <!-- 2.2.9 หน้าจอการคืนหนังสือ -->
+      <section class="screen" id="view-return" data-screen="return">
+        <div class="page-head">
+          <h2>คืนหนังสือ</h2>
+          <p>รายการหนังสือที่คุณกำลังยืมอยู่ในปัจจุบัน</p>
+        </div>
+        <div id="return-auth-guard"></div>
+        <div id="return-list" class="book-list"></div>
+      </section>
+
+      <!-- 2.2.10 หน้าจอประวัติการยืมคืนหนังสือ -->
+      <section class="screen" id="view-history" data-screen="history">
+        <div class="page-head">
+          <h2>ประวัติการยืม-คืนหนังสือ</h2>
+          <p>บันทึกการทำรายการยืมและคืนหนังสือทั้งหมดของคุณ</p>
+        </div>
+        <div id="history-auth-guard"></div>
+        <div id="history-list" class="history-list"></div>
+      </section>
+
+      <!-- 2.2.11 การเข้าสู่ระบบของผู้ดูแลระบบ -->
+      <section class="screen" id="view-admin-login" data-screen="admin-login">
+        <div class="page-head">
+          <h2>เข้าสู่ระบบผู้ดูแลระบบ (Admin)</h2>
+          <p>จัดการสมาชิก เพิ่มหนังสือ และติดตามหนังสือที่ถูกยืม</p>
+        </div>
+        <form id="admin-login-form" class="card form-card" novalidate>
+          <div class="form-group">
+            <label for="admin-username">ชื่อผู้ใช้ผู้ดูแลระบบ *</label>
+            <input id="admin-username" name="username" type="text" placeholder="admin" autocomplete="username" required />
+          </div>
+          <div class="form-group">
+            <label for="admin-password">รหัสผ่าน *</label>
+            <input id="admin-password" name="password" type="password" placeholder="••••••" autocomplete="current-password" required />
+          </div>
+          <div class="form-error hidden" id="admin-login-error"></div>
+          <button type="submit" class="btn btn-admin btn-block">เข้าสู่ระบบผู้ดูแล</button>
+          <div class="demo-box">
+            <strong>บัญชีทดสอบผู้ดูแลระบบ:</strong> <code>admin</code> / <code>admin1234</code>
+          </div>
+        </form>
+      </section>
+
+      <!-- 2.2.12 แสดงข้อมูลสมาชิก (Admin) -->
+      <section class="screen" id="view-admin-members" data-screen="admin-members">
+        <div class="page-head">
+          <h2>ข้อมูลสมาชิกทั้งหมด</h2>
+          <p>รายชื่อผู้ใช้งานและสถิติการยืมหนังสือ</p>
+        </div>
+        <div id="admin-members-list" class="stack-list"></div>
+      </section>
+
+      <!-- 2.2.13 การเพิ่มรายการหนังสือ (Admin) -->
+      <section class="screen" id="view-admin-add-book" data-screen="admin-add-book">
+        <div class="page-head">
+          <h2>เพิ่มรายการหนังสือใหม่</h2>
+          <p>บันทึกข้อมูลหนังสือใหม่เข้าสู่ฐานข้อมูลห้องสมุด</p>
+        </div>
+        <form id="add-book-form" class="card form-card" novalidate>
+          <div class="form-group">
+            <label for="book-isbn">รหัส ISBN *</label>
+            <input id="book-isbn" name="isbn" type="text" placeholder="978-616-0100-06-6" required />
+          </div>
+          <div class="form-group">
+            <label for="book-title">ชื่อหนังสือ *</label>
+            <input id="book-title" name="title" type="text" placeholder="เช่น โครงสร้างข้อมูลและอัลกอริทึม" required />
+          </div>
+          <div class="form-group">
+            <label for="book-author">ชื่อผู้แต่ง *</label>
+            <input id="book-author" name="author" type="text" placeholder="เช่น ผศ.สมคิด วิชาการ" required />
+          </div>
+          <div class="form-group">
+            <label for="book-category">หมวดหมู่หนังสือ *</label>
+            <select id="book-category" name="category_id" required></select>
+          </div>
+          <div class="form-group">
+            <label for="book-color">สีปกหนังสือ</label>
+            <select id="book-color" name="cover_color">
+              <option value="#2563EB">น้ำเงิน (Blue)</option>
+              <option value="#0EA5E9">ฟ้า (Sky)</option>
+              <option value="#10B981">เขียว (Emerald)</option>
+              <option value="#F59E0B">ส้มทอง (Amber)</option>
+              <option value="#EC4899">ชมพู (Pink)</option>
+              <option value="#8B5CF6">ม่วง (Violet)</option>
+            </select>
+          </div>
+          <div class="form-error hidden" id="add-book-error"></div>
+          <button type="submit" class="btn btn-admin btn-block">บันทึกรายการหนังสือ</button>
+        </form>
+      </section>
+
+      <!-- 2.2.14 แสดงรายการหนังสือที่ถูกยืม (Admin) -->
+      <section class="screen" id="view-admin-borrowed" data-screen="admin-borrowed">
+        <div class="page-head">
+          <h2>รายการหนังสือที่ถูกยืม</h2>
+          <p>ติดตามหนังสือที่กำลังถูกยืมอยู่ในขณะนี้และกำหนดส่งคืน</p>
+        </div>
+        <div id="admin-borrowed-list" class="stack-list"></div>
+      </section>
+
+      <!-- บัญชี / ศูนย์ควบคุม -->
+      <section class="screen" id="view-account" data-screen="account">
+        <div class="page-head">
+          <h2>บัญชีผู้ใช้งาน & เมนูระบบ</h2>
+          <p>สลับบัญชีผู้ใช้งานหรือผู้ดูแลระบบ</p>
+        </div>
+        <div id="account-panel"></div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="แถบเมนูหลัก">
+      <button class="nav-item active" data-nav="home">
+        <span class="nav-icon">🏠</span>
+        <span class="nav-text">หน้าหลัก</span>
+      </button>
+      <button class="nav-item" data-nav="books">
+        <span class="nav-icon">📖</span>
+        <span class="nav-text">หนังสือ</span>
+      </button>
+      <button class="nav-item" data-nav="borrow">
+        <span class="nav-icon">📥</span>
+        <span class="nav-text">ยืม</span>
+      </button>
+      <button class="nav-item" data-nav="return">
+        <span class="nav-icon">📤</span>
+        <span class="nav-text">คืน</span>
+      </button>
+      <button class="nav-item" data-nav="account">
+        <span class="nav-icon">👤</span>
+        <span class="nav-text">บัญชี</span>
+      </button>
+    </nav>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

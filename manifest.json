@@ -1,0 +1,9 @@
+{
+  "name": "ระบบยืม-คืนหนังสือบนอุปกรณ์เคลื่อนที่",
+  "short_name": "Mobile Library",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#F8FAFC",
+  "theme_color": "#1D4ED8",
+  "lang": "th"
+}

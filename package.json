@@ -1,0 +1,11 @@
+{
+  "name": "library-mobile-app",
+  "version": "1.0.0",
+  "description": "ระบบการยืมคืนหนังสือบนอุปกรณ์เคลื่อนที่ (Mobile Book Borrowing & Returning System)",
+  "type": "module",
+  "scripts": {
+    "init-db": "node db/init_db.mjs",
+    "start": "node src/server.mjs",
+    "test": "node tests/run_tests.mjs"
+  }
+}
