@@ -70,19 +70,19 @@
         <form id="register-form" class="card form-card" novalidate>
           <div class="form-group">
             <label for="reg-username">ชื่อผู้ใช้ (Username) *</label>
-            <input id="reg-username" name="username" type="text" placeholder="เช่น somying99" autocomplete="username" required />
+            <input id="reg-username" name="username" type="text" placeholder="เช่น กรอกชื่อผู้ใช้" autocomplete="username" required />
           </div>
           <div class="form-group">
             <label for="reg-password">รหัสผ่าน (อย่างน้อย 6 ตัวอักษร) *</label>
-            <input id="reg-password" name="password" type="password" placeholder="••••••" autocomplete="new-password" required />
+            <input id="reg-password" name="password" type="password" placeholder="กรอกรหัสผ่าน" autocomplete="new-password" required />
           </div>
           <div class="form-group">
             <label for="reg-fullname">ชื่อ-นามสกุล *</label>
-            <input id="reg-fullname" name="full_name" type="text" placeholder="เช่น สมหญิง ใจงาม" required />
+            <input id="reg-fullname" name="full_name" type="text" placeholder="กรอกชื่อ-นามสกุล" required />
           </div>
           <div class="form-group">
             <label for="reg-email">อีเมล *</label>
-            <input id="reg-email" name="email" type="email" placeholder="somying@mail.com" autocomplete="email" required />
+            <input id="reg-email" name="email" type="email" placeholder="กรอกอีเมล" autocomplete="email" required />
           </div>
           <div class="form-group">
             <label for="reg-phone">เบอร์โทรศัพท์ *</label>
@@ -113,9 +113,6 @@
           </div>
           <div class="form-error hidden" id="member-login-error"></div>
           <button type="submit" class="btn btn-primary btn-block">เข้าสู่ระบบสมาชิก</button>
-          <div class="demo-box">
-            <strong>บัญชีทดสอบสมาชิก:</strong> <code>somchai</code> / <code>123456</code> หรือ <code>suda</code> / <code>123456</code>
-          </div>
           <p class="form-footer">
             ยังไม่มีบัญชี? <button type="button" class="link-btn" data-nav="register">สมัครสมาชิก</button>
             &nbsp;|&nbsp;
@@ -203,11 +200,11 @@
         <form id="admin-login-form" class="card form-card" novalidate>
           <div class="form-group">
             <label for="admin-username">ชื่อผู้ใช้ผู้ดูแลระบบ *</label>
-            <input id="admin-username" name="username" type="text" placeholder="กรอกชื่อผู้ใช้" autocomplete="username" required />
+            <input id="admin-username" name="username" type="text" placeholder="admin" autocomplete="username" required />
           </div>
           <div class="form-group">
             <label for="admin-password">รหัสผ่าน *</label>
-            <input id="admin-password" name="password" type="password" placeholder="กรอกรหัสผ่าน" autocomplete="current-password" required />
+            <input id="admin-password" name="password" type="password" placeholder="••••••" autocomplete="current-password" required />
           </div>
           <div class="form-error hidden" id="admin-login-error"></div>
           <button type="submit" class="btn btn-admin btn-block">เข้าสู่ระบบผู้ดูแล</button>
